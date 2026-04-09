@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresher Guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container">
+    <section class="hero">
+        <h1>Fresher Guide</h1>
+        <p id="heroText">Your smart campus assistant for maps, food updates, safety, academics, and support.</p>
+        <button id="langToggle" class="link-btn secondary" type="button">Switch to Hindi</button>
+    </section>
+
+    <section class="grid">
+        <article class="card">
+            <h2>Campus Map</h2>
+            <p>VIT Vellore campus map using OpenStreetMap.</p>
+            <div class="map-wrap">
+                <iframe
+                    title="VIT Vellore campus map"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=79.141%2C12.956%2C79.168%2C12.983&layer=mapnik&marker=12.9692%2C79.1559"
+                    loading="lazy">
+                </iframe>
+            </div>
+            <a class="link-btn secondary" href="https://www.openstreetmap.org/?mlat=12.9692&mlon=79.1559#map=15/12.9692/79.1559" target="_blank" rel="noopener noreferrer">
+                Open Full Map
+            </a>
+        </article>
+
+        <article class="card">
+            <h2>Emergency & Helplines</h2>
+            <div id="contactsList" class="qa-list"></div>
+        </article>
+
+        <article class="card">
+            <h2>Connect with Proctor</h2>
+            <div id="proctorInfo" class="qa-list"></div>
+            <form id="proctorForm" class="stack">
+                <input id="proctorStudentName" type="text" placeholder="Your name" required>
+                <input id="proctorPreferredTime" type="text" placeholder="Preferred slot (e.g. Tomorrow 10:30 AM)" required>
+                <textarea id="proctorReason" rows="3" placeholder="Reason for appointment" required></textarea>
+                <button class="link-btn" type="submit">Book Appointment</button>
+            </form>
+            <p id="proctorStatus" class="muted"></p>
+        </article>
+
+        <article class="card">
+            <h2>Mess Food Today</h2>
+            <p id="menuDay" class="muted">Loading today's menu...</p>
+            <ul id="messMenu" class="list"></ul>
+        </article>
+
+        <article class="card">
+            <h2>Starter Checklist</h2>
+            <div id="checklistItems" class="stack"></div>
+        </article>
+
+        <article class="card">
+            <h2>Important Notices</h2>
+            <div id="noticeList" class="qa-list"></div>
+        </article>
+
+        <article class="card">
+            <h2>Ask a Senior</h2>
+            <form id="seniorForm" class="stack">
+                <input id="studentName" type="text" placeholder="Your name" required>
+                <textarea id="studentQuestion" placeholder="Ask your question..." rows="4" required></textarea>
+                <button class="link-btn" type="submit">Post Question</button>
+            </form>
+            <p id="formStatus" class="muted"></p>
+            <div id="seniorQuestions" class="qa-list"></div>
+        </article>
+
+        <article class="card">
+            <h2>Mentor Matching</h2>
+            <form id="mentorForm" class="stack">
+                <input id="mentorName" type="text" placeholder="Your name" required>
+                <input id="mentorBranch" type="text" placeholder="Branch (CSE, ECE...)" required>
+                <input id="mentorLanguage" type="text" placeholder="Preferred language">
+                <button class="link-btn" type="submit">Find Mentor</button>
+            </form>
+            <p id="mentorResult" class="muted"></p>
+        </article>
+
+        <article class="card">
+            <h2>Issue Reporting</h2>
+            <form id="issueForm" class="stack">
+                <input id="issueCategory" type="text" placeholder="Category (WiFi, Hostel, Mess)" required>
+                <textarea id="issueDetails" rows="3" placeholder="Describe your issue" required></textarea>
+                <button class="link-btn" type="submit">Report Issue</button>
+            </form>
+            <div id="issueList" class="qa-list"></div>
+        </article>
+
+        <article class="card">
+            <h2>Academic Resources</h2>
+            <div id="resourceList" class="qa-list"></div>
+        </article>
+
+        <article class="card">
+            <h2>Events & Communities</h2>
+            <div id="eventList" class="qa-list"></div>
+        </article>
+
+        <article class="card">
+            <h2>Campus Live</h2>
+            <p class="muted">Crowd and shuttle updates</p>
+            <div id="liveInfo" class="qa-list"></div>
+        </article>
+
+        <article class="card">
+            <h2>Wellbeing Support</h2>
+            <form id="supportForm" class="stack">
+                <input id="supportName" type="text" placeholder="Your name" required>
+                <textarea id="supportConcern" rows="3" placeholder="Share your concern confidentially" required></textarea>
+                <button class="link-btn" type="submit">Request Support</button>
+            </form>
+            <p id="supportStatus" class="muted"></p>
+        </article>
+
+        <article class="card">
+            <h2>Smart Assistant</h2>
+            <div class="stack">
+                <input id="assistantInput" type="text" placeholder="How are you feeling or what do you need?">
+                <button id="assistantBtn" class="link-btn" type="button">Get Personalized Tips</button>
+            </div>
+            <ul id="assistantTips" class="list"></ul>
+        </article>
+    </section>
+
+    <section class="quick-links">
+        <a class="link-btn" href="chat.html">Ask Chatbot</a>
+        <a class="link-btn secondary" href="faq.html">Read FAQs</a>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

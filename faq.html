@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+    <h2>FAQs</h2>
+    <p class="muted">Most asked questions by freshers.</p>
+    <div id="faq"></div>
+    <div class="actions">
+        <a class="link-btn secondary" href="index.html">Back to Home</a>
+    </div>
+</main>
+
+<script>
+async function loadFAQ() {
+    const res = await fetch("/faq");
+    const data = await res.json();
+
+    let html = "";
+    data.forEach(f => {
+        html += `<div class="qa-item"><b>${f.question}</b><p>${f.answer}</p></div>`;
+    });
+
+    document.getElementById("faq").innerHTML = html;
+}
+
+loadFAQ();
+</script>
+</body>
+</html>

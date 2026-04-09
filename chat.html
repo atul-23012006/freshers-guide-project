@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+    <h2>Ask Anything</h2>
+    <p class="muted">Try topics like library, hostel timing, or mess.</p>
+
+    <div class="stack">
+        <input id="msg" placeholder="Type your question...">
+        <button class="link-btn" onclick="send()">Send</button>
+    </div>
+
+    <p id="reply"></p>
+
+    <div class="actions">
+        <a class="link-btn secondary" href="index.html">Back to Home</a>
+    </div>
+</main>
+
+<script>
+async function send() {
+    const message = document.getElementById("msg").value;
+
+    const res = await fetch("/chat", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message })
+    });
+
+    const data = await res.json();
+    document.getElementById("reply").innerText = data.reply;
+}
+</script>
+</body>
+</html>
